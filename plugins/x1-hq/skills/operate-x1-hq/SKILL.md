@@ -147,6 +147,9 @@ prices take priority. Follow the pricing section in
 [references/menu-maintenance.md](references/menu-maintenance.md#item-set-price-and-group-specific-prices)
 and require the connected API to advertise the operation.
 
+For Foodpanda or Keeta delivery and pickup overrides, follow the
+[channel pricing workflow](references/menu-maintenance.md#channel-pricing).
+
 ## Promotions and lunch drink benefits
 
 For mandatory/optional promo rules, included drinks, fixed-price add-ons, or

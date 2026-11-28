@@ -68,6 +68,7 @@ Mix name operations and these typed operations in one `preview_menu_changes` cal
 | `set_price` | Item target + shopId + absolute price, nonnegative with up to two decimals. Missing shop details require this explicit price. |
 | `set_availability` | Item + shopId, explicit enabled/outOfStock/limited/quantity/soldCount changes. Quantity/count require limited availability; turning it off resets them, shown in review. |
 | `set_item_set_price` | Item + shopId; shared default Set Price across groups at that shop. Absolute price or explicit null to clear the default; group-specific overrides take priority. |
+| `set_channel_prices` | Item and shopId. Set or clear Foodpanda and Keeta delivery and pickup overrides. |
 | `set_group_price` | Group + member itemId + shopId; price for this group only, or explicit null to disable its override and fall back to item Set Price/regular price. |
 | `set_modifier_members` | Complete ordered members array of `{itemId, enabled}`. Removing members also removes their shop overrides. Shared parent usage is shown. |
 | `set_item_modifiers` | Item + complete ordered groupIds. |
@@ -149,6 +150,39 @@ workflow is `buttonStyleId`. Review the complete preview before approval.
 
 The edit saves the selected style in HQ. The current storefront renders category
 tiles using its image and layout settings. Include that distinction in the review.
+
+## Channel pricing
+
+Resolve each existing item and shop. Call `get_menu_edit_context` with
+`includeExtended: true` and the selected `shopId`. Check that
+`capabilities.operations` includes `set_channel_prices`. Read
+`pricing.channelPrices` for saved overrides and their active status.
+
+Group all channel edits for one item and shop in one `set_channel_prices`
+operation. The supported fields are `foodpandaDeliveryPrice`,
+`foodpandaPickupPrice`, `keetaDeliveryPrice`, and `keetaPickupPrice`.
+
+- Use `set` with an absolute, non-negative price and up to two decimal places.
+  Zero is a valid override. For a percentage or fixed-amount increase, calculate
+  the absolute prices from the agreed starting prices before previewing.
+- Use `clear` to restore the default. Delivery uses the shop base price. Pickup
+  uses the platform's delivery price if set, then the shop base price.
+
+```json
+{
+  "operationId": "foodpanda-prices",
+  "kind": "set_channel_prices",
+  "target": { "entityType": "item", "entityId": 101, "shopId": 4 },
+  "changes": {
+    "foodpandaDeliveryPrice": { "action": "set", "value": 32.5 },
+    "foodpandaPickupPrice": { "action": "clear" }
+  }
+}
+```
+
+Preview all selected items and shops together. Show the complete effects before
+requesting approval. If HQ reports inactive saved prices, review them with the
+user before including any additional changes in a fresh preview.
 
 ## Item Set Price and group-specific prices
 
