@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1 — Foodpanda and Keeta channel pricing
+
+- Preview delivery and pickup price overrides for multiple items and shops through the existing menu review and approval workflow.
+- Set an absolute price or clear an override to restore the channel's default. Check that the connected HQ gateway supports channel pricing before previewing changes.
+
 ## 0.9.0 — Background reports
 
 - Submit all supported reports as resumable tasks on compatible gateways, including short sales queries and authorized reservation-board requests.

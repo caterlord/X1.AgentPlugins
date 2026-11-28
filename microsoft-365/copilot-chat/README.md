@@ -74,6 +74,10 @@ commit dispatchers when a tool is unavailable directly. Each operations project
 requires a separate Clerk client and Microsoft OAuth registration with the full
 delegated scope set, including write scopes and `booking.read`.
 
+The Operations packages include Foodpanda and Keeta channel pricing guidance.
+The connected gateway must advertise that operation before an agent can preview
+channel price changes.
+
 **X1 HQ Reporting** is the read-only production option. It uses the shared
 reporting skill and `settings.read` and `reports.read`. Each generated project
 has personal Copilot distribution for the first validation run.

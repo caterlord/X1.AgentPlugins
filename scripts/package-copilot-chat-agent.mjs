@@ -28,7 +28,7 @@ const operations = {
     "analyze-x1-hq-reports", "operate-x1-hq", "import-menu-from-document",
     "manage-tables-and-floorplans", "publish-menu-online"
   ],
-  version: "1.1.0",
+  version: "1.1.2",
   instructions: "operations-instructions.txt",
   codeInterpreter: true
 };

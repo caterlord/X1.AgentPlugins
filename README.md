@@ -292,6 +292,9 @@ Authentication, delegated scopes, user permissions, workspace scope, approval
 requirements, audit rules, quotas, feature flags, and circuit breakers are all
 enforced server-side.
 
+Agent Plugin 0.9.1 includes [Foodpanda and Keeta channel pricing guidance](plugins/x1-hq/skills/operate-x1-hq/references/menu-maintenance.md#channel-pricing)
+for gateways that support previewing those changes.
+
 See [`plugins/x1-hq`](plugins/x1-hq) for the complete Agent Plugins 1.0.0
 package, shared skills, capability references, and evaluation cases. Both the
 marketplace and portable release artifact use this directory.
