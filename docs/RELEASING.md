@@ -82,3 +82,14 @@ separate configured marketplace, then install from that source and start a new
 task. To roll back the default tracked marketplace, publish a reviewed revert
 on `main` with a new patch version. Do not rewrite an existing release tag or
 replace its archive silently. Gateway rollback is a separate operation.
+
+## Microsoft 365 Copilot Chat and Cowork
+
+A request to update or publish X1 HQ for Microsoft 365 Copilot covers two independently versioned apps. Use the approved audience for each. Preserve each app's existing ID and OAuth registration when updating it.
+
+| Target | Build and validate | Verify publication |
+| --- | --- | --- |
+| Copilot Chat | Build the production full declarative agent using the [Chat project instructions](../microsoft-365/copilot-chat/README.md). Validate the resulting ZIP with `atk validate --package-file`. | Update the existing Developer Portal app. For a personal release, install the validated ZIP with `atk install --file-path <zip> --scope Personal` and record the returned IDs. |
+| Copilot Cowork | Build the [Cowork plugin](../microsoft-365/cowork/README.md) with the production Cowork registration reference. Validate its ZIP separately. Inspect `agentSkills`, the packaged skill files, and the production `agentConnectors` MCP URL. | Install the validated Cowork ZIP with the same personal-install command for a personal release. Use the registry for an approved organizational release. Record Cowork's own installation or registry result. |
+
+For each ZIP, check that the version advances from the last published version, all five HQ skills are present, and the connector uses the intended environment. When reporting a release, give the version, audience, and receipt for each app. Record any pending installation, distribution or signed-in verification against its own target.

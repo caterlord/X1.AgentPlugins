@@ -13,3 +13,7 @@ server configuration, database changes, or business writes.
   Do not continue an independently copied, older skill tree.
 - Follow [docs/RELEASING.md](docs/RELEASING.md) for checks, publication and rollback.
 - Never publish credentials, customer data, workspace identifiers or private logs.
+
+- A Microsoft 365 Copilot release covers **Copilot Chat and Copilot Cowork**.
+  Follow the [two-package release checklist](docs/RELEASING.md#microsoft-365-copilot-chat-and-cowork)
+  and record the version, validation and publication result for each target.
