@@ -24,6 +24,22 @@ import limitation does not mean X1 is Codex/ChatGPT-only. Clients that support
 only remote MCP can connect to the endpoint above, but should describe that as
 an **X1 HQ MCP connection** unless the shared skills also loaded.
 
+## Gemini custom connector
+
+Open [Gemini Connectors](https://gemini.google.com/customize/connectors) in a desktop browser with custom apps enabled for your Google account.
+
+1. Select **+ Custom** and enter `https://mcp.posx1.ai/gemini/mcp` in **MCP Server URL**.
+2. Leave **Client ID** and **Client secret** blank under **Additional settings**. Select **Next**.
+3. Review Google's consent screens, then select **Continue to X1 sign-in**. Sign in with your X1 HQ account and review the permissions.
+4. In a new chat, select the connector with `@` and ask “List the five X1 HQ workflow skills and load the menu operations guide.”
+5. To check a menu proposal, name your shop, item and proposed change. Ask for the preview ID. This connection can read menus and create previews. Apply live changes through your usual authorized HQ workflow.
+
+If account linking returns to the URL form, check that the URL ends in `/gemini/mcp`. Other MCP clients use the direct `/mcp` connection. If custom apps are unavailable, check [Google's account requirements](https://support.google.com/gemini/answer/17209137).
+
+## Retrieve skills through MCP
+
+Ask the assistant to call `get_hq_skill` with no arguments to see the live catalog. It can call the tool again with a returned skill name to read that playbook, and with a listed reference to read more. Skill retrieval does not require selecting a shop.
+
 ## Client-specific installation examples
 
 These instructions use the same Agent Plugins 1.0.0 package across clients.

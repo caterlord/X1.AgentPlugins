@@ -94,3 +94,7 @@ approved isolated test workspace, verify the approval, decline, changed-preview,
 and readback paths. Test document and image handling in Copilot Chat before
 enabling attachment-dependent operations. Verify the production reporting
 candidate separately using a read-only HQ test identity.
+
+## Connect in Microsoft 365 Copilot
+
+Open **Agents** and select **X1 HQ** once your organization or personal installation makes it available. Sign in to X1 when prompted. Ask “Use X1 HQ to list the five workflow skills and load the menu operations guide.” Use the existing production Copilot connection for your workspace. Gemini uses its own setup in [the installation guide](../../plugins/x1-hq/INSTALLATION.md#gemini-custom-connector).
