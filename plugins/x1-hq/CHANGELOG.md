@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.2
+
+Adds Gemini custom connector setup and documents how MCP clients can retrieve the five HQ workflow playbooks.
+
+
 ## 0.9.1 — Foodpanda and Keeta channel pricing
 
 - Preview delivery and pickup price overrides for multiple items and shops through the existing menu review and approval workflow.
