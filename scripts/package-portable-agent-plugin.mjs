@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { access, cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { productionEndpoint, reportingConnection } from "./mcp-endpoints.mjs";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = path.resolve(scriptDirectory, "..");
@@ -36,6 +37,7 @@ const marketplace = await readJson(
   path.join(repositoryRoot, ".agents", "plugins", "marketplace.json")
 );
 const entry = marketplace.plugins.find((plugin) => plugin.name === manifest.name);
+assert.equal(entry?.policy?.authentication, "ON_INSTALL", "Request X1 sign-in during installation.");
 assert.equal(entry?.source?.source, "local", "Marketplace must use the local portable package.");
 assert.equal(path.resolve(repositoryRoot, entry.source.path), pluginRoot,
   "Marketplace must install the same directory as the release artifact.");
@@ -43,8 +45,9 @@ assert.equal(manifest.$schema, "https://agent-plugins.org/schemas/1.0.0/plugin.s
 assert.equal(manifest.name, "x1-hq");
 assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
 assert.equal(mcp.$schema, "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json");
+const connectionUrl = reportingConnection(productionEndpoint);
 assert.deepEqual(mcp.mcpServers, {
-  "x1-hq": { type: "streamable-http", url: "https://mcp.posx1.ai/mcp" }
+  "x1-hq": { type: "streamable-http", url: connectionUrl }
 }, "Public package must connect directly to the X1 MCP gateway without bundled credentials.");
 for (const legacyPath of [".app.json", ".codex-plugin", ".claude-plugin", ".mcp.json"]) {
   assert.equal(await exists(path.join(pluginRoot, legacyPath)), false,
@@ -59,7 +62,7 @@ for (const skill of skillDirectories) {
   assert.ok(await exists(path.join(pluginRoot, "skills", skill.name, "SKILL.md")),
     `Skill ${skill.name} is missing SKILL.md.`);
   const instructions = await readFile(path.join(pluginRoot, "skills", skill.name, "SKILL.md"), "utf8");
-  assert.ok(instructions.includes("`x1-hq`") && instructions.includes("https://mcp.posx1.ai/mcp"),
+  assert.ok(instructions.includes(`Use the direct MCP server \`x1-hq\` at \`${connectionUrl}\``),
     `Skill ${skill.name} must identify the packaged production MCP connection.`);
   assert.equal(instructions.includes("https://x1hq-mcp-staging.azurewebsites.net/mcp"), false,
     `Production skill ${skill.name} must not bind to staging.`);

@@ -5,7 +5,10 @@ The runtime gateway is released separately; a package release does not authorize
 server configuration, database changes, or business writes.
 
 - Preserve unrelated local changes and prepare releases from current `origin/main`.
-- Keep production identity `x1-hq` and its `https://mcp.posx1.ai/mcp` endpoint.
+- Keep production identity `x1-hq` and its `https://mcp.posx1.ai/mcp` resource.
+  Both portable packages use `?auth=required&profile=reports` for sign-in.
+  Verify the matching live challenge with `scripts/verify-reporting-consent.mjs`
+  before distributing either package. Keep Copilot's own connection settings.
 - Bind skill calls to the packaged direct MCP server. A separately registered app
   connector must not substitute for that connection.
 - Generate development packages from the current production package with

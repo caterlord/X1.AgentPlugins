@@ -28,6 +28,11 @@ available without weakening their authorization or approval rules.
 
 ## Runtime availability
 
+The packaged sign-in requests `settings.read`, `reports.read`,
+`store_settings.read` and `menu.read`. These let the sales report resolve the
+workspace, totals, shop currency and menu details. See the
+[Desktop installation guide](INSTALLATION.md#chatgpt-desktop) for existing connections.
+
 The plugin connects to the production X1 HQ gateway. Available
 reads, previews, and commits still depend on the signed-in HQ user's delegated
 scopes, workspace permissions, tenant scope, and the gateway's current rollout

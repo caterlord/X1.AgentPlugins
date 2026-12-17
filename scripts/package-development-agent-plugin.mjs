@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { productionEndpoint, reportingConnection, stagingEndpoint } from "./mcp-endpoints.mjs";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceRoot = path.join(repositoryRoot, "plugins", "x1-hq");
@@ -13,8 +14,8 @@ const version = process.argv[2] ?? `${manifest.version}-dev.1`;
 assert.match(version, /^\d+\.\d+\.\d+-dev\.\d+$/);
 assert.equal(version.split("-dev.")[0], manifest.version,
   "Development version must identify the same production source baseline.");
-const productionUrl = "https://mcp.posx1.ai/mcp";
-const developmentUrl = "https://x1hq-mcp-staging.azurewebsites.net/mcp";
+const productionUrl = reportingConnection(productionEndpoint);
+const developmentUrl = reportingConnection(stagingEndpoint);
 const mcp = JSON.parse(await readFile(path.join(sourceRoot, "mcp.json"), "utf8"));
 assert.deepEqual(mcp.mcpServers, {
   "x1-hq": { type: "streamable-http", url: productionUrl }
@@ -50,7 +51,19 @@ await writeFile(path.join(packageRoot, "mcp.json"), `${JSON.stringify({
   mcpServers: { "x1-hq-dev": { type: "streamable-http", url: developmentUrl } }
 }, null, 2)}\n`);
 
-const header = `# X1 HQ development package\n\nGenerated from production package ${manifest.version} as ${version}.\nUse direct MCP server \`x1-hq-dev\` at \`${developmentUrl}\`.\nThe shared production installation guide below describes the public package;\nthis development package retains its staging identity and endpoint.\n\n`;
+const header = `# X1 HQ development package
+
+Generated from production package ${manifest.version} as ${version}.
+Use direct MCP server \`x1-hq-dev\` at \`${developmentUrl}\`.
+
+In ChatGPT Desktop, open **Plugins → Personal**, install **X1 HQ Dev** and
+complete X1 sign-in for staging. Review the workspace, reports, shop settings
+and menu reads. Start a new chat with **X1 HQ Dev**. If an older connection
+needs attention, use **Settings → MCP servers** for \`x1-hq-dev\`.
+The production marketplace and connection instructions below apply only to
+the public package. Keep development on staging.
+
+`;
 for (const relativePath of ["INSTALLATION.md", "README.md"]) {
   const file = path.join(packageRoot, relativePath);
   await writeFile(file, header + await readFile(file, "utf8"));
@@ -60,7 +73,7 @@ const expectedFiles = new Map();
 for (const relativePath of sourceFiles) {
   if (!/^skills\/[^/]+\/SKILL\.md$/.test(relativePath)) continue;
   const original = await readFile(path.join(sourceRoot, relativePath), "utf8");
-  const binding = "Use the direct MCP server `x1-hq` at `https://mcp.posx1.ai/mcp`";
+  const binding = `Use the direct MCP server \`x1-hq\` at \`${productionUrl}\``;
   assert.equal(original.split(binding).length, 2, `${relativePath} must have one connection binding.`);
   const updated = original.replace(binding,
     `Use the direct MCP server \`x1-hq-dev\` at \`${developmentUrl}\``);

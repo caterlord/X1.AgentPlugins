@@ -3,22 +3,22 @@ import { execFileSync } from "node:child_process";
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { productionEndpoint, stagingEndpoint } from "./mcp-endpoints.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const source = path.join(root, "plugins/x1-hq");
 const chatAssets = path.join(root, "microsoft-365/copilot-chat/appPackage");
 const readJson = async (file) => JSON.parse(await readFile(file, "utf8"));
-const publicMcp = await readJson(path.join(source, "mcp.json"));
 const profiles = {
   staging: {
     id: "b3047028-51d1-4d33-b5cf-0c2852d2e092",
     name: "X1 HQ Cowork Staging",
-    endpoint: "https://x1hq-mcp-staging.azurewebsites.net/mcp"
+    endpoint: stagingEndpoint
   },
   production: {
     id: "a0010b64-2670-49a7-a827-475924586ad8",
     name: "X1 HQ for Cowork",
-    endpoint: publicMcp.mcpServers["x1-hq"].url
+    endpoint: productionEndpoint
   }
 };
 const [target, ...extra] = process.argv.slice(2);

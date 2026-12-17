@@ -17,8 +17,8 @@ report missing capabilities without using raw APIs or browser writes to bypass t
 
 ## Connection binding
 
-Use the direct MCP server `x1-hq` at `https://mcp.posx1.ai/mcp` for this
-package. Keep status, discovery, workspace, and business calls on that server.
+Use the direct MCP server `x1-hq` at `https://mcp.posx1.ai/mcp?auth=required&profile=reports`.
+Keep status, discovery, workspace, and business calls on that server.
 The **X1 HQ Agent** app connector (`codex_apps/x1_hq_agent`) is a separate
 connection. Do not substitute its tools or tools from another X1 environment
 when a packaged-server tool is deferred.
