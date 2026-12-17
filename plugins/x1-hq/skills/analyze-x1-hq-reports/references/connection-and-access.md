@@ -17,6 +17,12 @@
   hierarchy, then apply the same unique-path selection rules.
 - If connection is required, expired, or revoked, ask the user to reconnect
   through the host connection flow.
+- For a sales `insufficient_scope` error in ChatGPT Desktop, ask the user to
+  update the plugin and sign in through its Desktop connection. The reporting
+  profile requests `settings.read`, `reports.read`, `store_settings.read` for
+  currency, and `menu.read` for items and categories. After consent, restart
+  MCP or open a new chat. Keep this recovery in Desktop. A successful workspace
+  lookup alone does not verify report access.
 - If the user's HQ role forbids a report, explain the permission boundary;
   reconnecting is not the remedy.
 - If the gateway-to-HQ service credential is unavailable, describe a temporary

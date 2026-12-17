@@ -26,11 +26,32 @@ binary and changes no service settings or database.
    hosted gateway.
 4. Regenerate root `SHA256SUMS` from sorted ordinary files under `plugins/x1-hq`
    and verify it with `shasum -a 256 -c SHA256SUMS`.
-5. Verify the intended endpoint, OAuth sign-in, tool discovery, gateway status
+5. For packages using the reporting profile, release the gateway support first.
+   Before distributing either package, run the matching check below against
+   its deployed gateway. These checks use anonymous discovery only.
+
+   ```sh
+   node scripts/verify-reporting-consent.mjs development
+   node scripts/verify-reporting-consent.mjs production
+   ```
+
+   Stop distribution for any target that fails. An older gateway returns HTTP
+   400 for an unknown profile. The new gateway must return a 401 challenge for
+   GET and MCP initialization with exactly `settings.read`, `reports.read`,
+   `store_settings.read` and `menu.read`. The protected resource stays at
+   the base `/mcp` URL. Keep Copilot Chat and Cowork on the base URLs with
+   their existing registrations.
+6. Verify the intended endpoint, OAuth sign-in, tool discovery, gateway status
    and a workspace read in a fresh supported client connection. Use the normal
    user identity and keep verification read-only. Confirm calls use the intended
    direct server rather than a separate app connector.
-6. Review the final diff, publish a pull request, and wait for required checks
+   In ChatGPT Desktop, use a clean profile with no same-name manual MCP server
+   or previous sign-in. Install the package through **Plugins**. Confirm sign-in
+   requests all four business reads and no write, preview or booking permissions.
+   The issuer can offer `offline_access` for renewal. Check a sales summary,
+   category and item results after workspace selection. A separate CLI login
+   does not verify Desktop sign-in.
+7. Review the final diff, publish a pull request, and wait for required checks
    before merging it into `main`.
 
 ## Publish production
@@ -65,11 +86,11 @@ This is a client recovery option, not a declaration that every client needs it.
 Generate `.artifacts/agent-plugin-dev/x1-hq-dev` from the verified release source.
 Replace the configured personal development package directory with that complete
 generated tree after backing up the previous local package. Preserve its
-`x1-hq-dev` identity and staging endpoint; then run:
-
-```sh
-codex plugin add x1-hq-dev@personal
-```
+`x1-hq-dev` identity, staging URL and reporting query. In the personal
+marketplace, keep `policy.authentication` set to `ON_INSTALL` and the source
+pointing to the complete development package. Refresh the marketplace in
+Desktop, then install **X1 HQ Dev** from **Plugins → Personal**. The development
+connection has its own sign-in, even if production is already connected.
 
 The public marketplace continues to distribute only `x1-hq`. Do not publish the
 development package as a production asset or change its endpoint to production.
@@ -81,7 +102,9 @@ using `codex plugin marketplace add caterlord/X1.AgentPlugins --ref v0.8.8` in a
 separate configured marketplace, then install from that source and start a new
 task. To roll back the default tracked marketplace, publish a reviewed revert
 on `main` with a new patch version. Do not rewrite an existing release tag or
-replace its archive silently. Gateway rollback is a separate operation.
+replace its archive silently. If a gateway rollback would remove the reporting
+profile, roll back the affected packages first. Keep the profile available
+for installed versions until those clients have migrated.
 
 ## Microsoft 365 Copilot Chat and Cowork
 

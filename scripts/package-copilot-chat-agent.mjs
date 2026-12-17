@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { productionEndpoint, stagingEndpoint } from "./mcp-endpoints.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const pilot = path.join(root, "microsoft-365/copilot-chat");
@@ -14,8 +15,6 @@ const readTools = [
   "find_hq_tools", "call_hq_read_tool"
 ];
 const readScopes = ["settings.read", "reports.read"];
-const stagingEndpoint = "https://x1hq-mcp-staging.azurewebsites.net/mcp";
-const productionEndpoint = (await readJson(path.join(portable, "mcp.json"))).mcpServers["x1-hq"].url;
 const operations = {
   scopes: [
     ...readScopes, "booking.read", "store_settings.read",

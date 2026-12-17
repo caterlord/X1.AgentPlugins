@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.3 — Desktop reporting sign-in
+
+- Ask for workspace, report, shop settings and menu reads together when connecting
+  the plugin. These cover sales totals, currency, category and item details.
+- Existing users can renew access in Desktop. The change requires a gateway
+  that supports the `reports` profile. Preview and write access stay separate.
+
 ## 0.9.2
 
 Adds Gemini custom connector setup and documents how MCP clients can retrieve the five HQ workflow playbooks.

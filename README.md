@@ -211,10 +211,25 @@ default `/mcp` URL; both routes use the same account authorization and scopes.
 
 ### ChatGPT desktop
 
-Add `https://github.com/caterlord/X1.AgentPlugins` as a self-hosted marketplace
-and install **X1 HQ**. The marketplace installs a portable package that connects
-directly to `https://mcp.posx1.ai/mcp`. Complete X1 sign-in through the client’s
-MCP OAuth flow; no X1 development ChatGPT app is required.
+1. Add `https://github.com/caterlord/X1.AgentPlugins` as a self-hosted marketplace
+   if your organization has not already added it. In **Plugins**, install
+   **X1 HQ** from **X1 Plugins**.
+2. Sign in to X1 when prompted. Review the four read permissions for workspace
+   selection, sales reports, shop settings (including currency), and menus
+   (including items and categories). Your client may also ask to renew the
+   connection. Preview, write and reservation access require separate consent.
+3. Start a new chat, select **X1 HQ** and ask for today's sales at your shop.
+   Your HQ role and access to the shop still apply. No terminal setup is needed.
+
+**Upgrading an existing connection.** Update the plugin and complete the new
+X1 sign-in in Desktop. If you still see `insufficient_scope`, check the direct
+`x1-hq` entry in **Settings → MCP servers**. Use **Authenticate** if offered.
+An older, manually added server with the same name can take precedence. Check
+with its owner before changing it. The packaged connection uses
+`https://mcp.posx1.ai/mcp?auth=required&profile=reports`. Once signed in,
+select **Restart** if shown or start a new chat. Restarting alone cannot add
+permissions. [Desktop MCP settings](https://learn.chatgpt.com/docs/extend/mcp?surface=app)
+describe these controls.
 
 OpenAI currently marks imported plugins that declare MCP servers as
 [desktop-only](https://learn.chatgpt.com/docs/enterprise/plugin-management#desktop-only-plugins),
@@ -256,7 +271,7 @@ If the direct server is authenticated but its tools are absent from the task,
 register the same production endpoint explicitly in Codex:
 
 ```sh
-codex mcp add x1-hq --url https://mcp.posx1.ai/mcp
+codex mcp add x1-hq --url 'https://mcp.posx1.ai/mcp?auth=required&profile=reports'
 ```
 
 Complete sign-in if prompted and start a new task. Verify the direct `x1-hq`
